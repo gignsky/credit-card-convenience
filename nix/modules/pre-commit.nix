@@ -1,0 +1,39 @@
+{ inputs, ... }:
+{
+  imports = [
+    (inputs.git-hooks + /flake-module.nix)
+  ];
+  perSystem = _: {
+    pre-commit.settings = {
+      hooks = {
+        # Nix formatting and linting (from .dotfiles)
+        # nixpkgs-fmt.enable = true;
+        nixfmt.enable = true;
+        statix.enable = true;
+        deadnix = {
+          enable = true;
+        };
+
+        # Rust formatting and linting
+        rustfmt.enable = true;
+        clippy = {
+          enable = false; # Disabled for now, as it can be too strict for some projects
+          settings = {
+            allFeatures = true;
+            denyWarnings = true;
+          };
+        };
+
+        # Shell script linting (from .dotfiles)
+        shellcheck.enable = false;
+
+        # Markdown and YAML linting (from .dotfiles)
+        markdownlint.enable = false; # Disabled for now due to strict formatting on existing files
+        yamllint.enable = false; # Disabled for now due to strict formatting on existing files
+
+        # File cleanup (from .dotfiles)
+        end-of-file-fixer.enable = true;
+      };
+    };
+  };
+}
